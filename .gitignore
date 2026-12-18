@@ -1,0 +1,44 @@
+# Quartus Prime generated directories
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+hc_output/
+qdb/
+
+# Quartus Prime temporary & report files
+*.rpt
+*.summary
+*.smsg
+*.jdi
+*.pin
+*.sld
+*.sof
+*.pof
+*.done
+*.bak
+*.qws
+*.ddb
+*.tdf
+*.c5gx
+*.htm
+*.eqn
+*.jam
+*.jbc
+*.rbf
+*.ttf
+*.hexout
+*.map
+*.fit
+*.tan
+*.sta
+*.asm
+*.eda
+*.flow
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*~
