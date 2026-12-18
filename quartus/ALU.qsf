@@ -1,0 +1,95 @@
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSEMA5F31C6
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1STD.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "00:13:00  DECEMBER 04, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name EDA_SIMULATION_TOOL "Questa Altera FPGA (Verilog)"
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_timing
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
+set_global_assignment -name VERILOG_FILE ALU.v
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name ENABLE_OCT_DONE OFF
+set_global_assignment -name STRATIXV_CONFIGURATION_SCHEME "PASSIVE SERIAL"
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name CRC_ERROR_OPEN_DRAIN ON
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -fall
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -fall
+set_global_assignment -name ACTIVE_SERIAL_CLOCK FREQ_100MHZ
+set_global_assignment -name TOP_LEVEL_ENTITY "ALU"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+
+# Switches SW[9:0] -> sw[9:0]
+set_location_assignment PIN_AB12 -to sw[0]
+set_location_assignment PIN_AC12 -to sw[1]
+set_location_assignment PIN_AF9 -to sw[2]
+set_location_assignment PIN_AF10 -to sw[3]
+set_location_assignment PIN_AD11 -to sw[4]
+set_location_assignment PIN_AD12 -to sw[5]
+set_location_assignment PIN_AE11 -to sw[6]
+set_location_assignment PIN_AC9 -to sw[7]
+set_location_assignment PIN_AD10 -to sw[8]
+set_location_assignment PIN_AE12 -to sw[9]
+
+# Clock KEY[0] -> clk
+set_location_assignment PIN_AA14 -to clk
+
+# HEX2 (Operation) -> A2..G2
+set_location_assignment PIN_AB23 -to A2
+set_location_assignment PIN_AE29 -to B2
+set_location_assignment PIN_AD29 -to C2
+set_location_assignment PIN_AC28 -to D2
+set_location_assignment PIN_AD30 -to E2
+set_location_assignment PIN_AC29 -to F2
+set_location_assignment PIN_AC30 -to G2
+
+# HEX1 (Tens / Minus) -> A1..G1
+set_location_assignment PIN_AJ29 -to A1
+set_location_assignment PIN_AH29 -to B1
+set_location_assignment PIN_AH30 -to C1
+set_location_assignment PIN_AG30 -to D1
+set_location_assignment PIN_AF29 -to E1
+set_location_assignment PIN_AF30 -to F1
+set_location_assignment PIN_AD27 -to G1
+
+# HEX0 (Ones) -> A0..G0
+set_location_assignment PIN_AE26 -to A0
+set_location_assignment PIN_AE27 -to B0
+set_location_assignment PIN_AE28 -to C0
+set_location_assignment PIN_AG27 -to D0
+set_location_assignment PIN_AF28 -to E0
+set_location_assignment PIN_AG28 -to F0
+set_location_assignment PIN_AH28 -to G0
+
+
+set_location_assignment PIN_V16 -to LEDR[0]
+set_location_assignment PIN_W16 -to LEDR[1]
+set_location_assignment PIN_V17 -to LEDR[2]
+
+# Force clk onto Global Clock Network
+set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to clk
+
+# Keep the 6-NAND gates inside d_flip_flop from being merged/optimized
+set_global_assignment -name IGNORE_LCELL_BUFFERS OFF
+set_global_assignment -name REMOVE_REDUNDANT_LOGIC_CELLS OFF
+
+set_instance_assignment -name IMPLEMENT_AS_OUTPUT_OF_LOGIC_CELL ON -to "*d_flip_flop:ff*|A"
+set_instance_assignment -name IMPLEMENT_AS_OUTPUT_OF_LOGIC_CELL ON -to "*d_flip_flop:ff*|S"
+set_instance_assignment -name IMPLEMENT_AS_OUTPUT_OF_LOGIC_CELL ON -to "*d_flip_flop:ff*|R"
+set_instance_assignment -name IMPLEMENT_AS_OUTPUT_OF_LOGIC_CELL ON -to "*d_flip_flop:ff*|B"
+set_instance_assignment -name IMPLEMENT_AS_OUTPUT_OF_LOGIC_CELL ON -to "*d_flip_flop:ff*|q"
+set_instance_assignment -name IMPLEMENT_AS_OUTPUT_OF_LOGIC_CELL ON -to "*d_flip_flop:ff*|q_bar"
+
+
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
